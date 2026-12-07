@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Unlimited Energy · Thor Fabian Pettersen</title>
+<meta name="author" content="Thor Fabian Pettersen">
+<meta name="description" content="A hobby philosopher’s proposal by Thor Fabian Pettersen, in 24 slides: how perfect balance creates timelessness, and how timelessness resets entropy.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Unlimited Energy · Thor Fabian Pettersen">
+<meta property="og:description" content="A hobby philosopher’s proposal by Thor Fabian Pettersen, in 24 slides: how perfect balance creates timelessness, and how timelessness resets entropy.">
+<meta name="theme-color" content="#0B1026">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='21' cy='32' r='14' fill='none' stroke='%23F2A63B' stroke-width='6'/%3E%3Ccircle cx='43' cy='32' r='14' fill='none' stroke='%233CC8C0' stroke-width='6'/%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+:root {
+  --bg: #0B1026; --bg-deep: #070B1C; --panel: #171E45; --panel-hi: #212A5C; --line: #2B3466;
+  --ink: #F4F2EA; --text: #E1E4EE; --muted: #AEB6CF; --quiet: #6B76A8;
+  --amber: #F2A63B; --teal: #3CC8C0; --glow: #FFE7B0;
+  --serif: Cambria, "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --page: 1040px; --read: 700px; --bar: 60px; --gutter: clamp(16px, 4vw, 40px);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--bar) + 20px); -webkit-text-size-adjust: 100%; }
+html.showing { overflow: hidden; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--bg); color: var(--text); font: 400 18px/1.7 var(--sans); -webkit-font-smoothing: antialiased; }
+a { color: var(--teal); text-underline-offset: 3px; }
+a:hover { color: var(--glow); }
+:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; border-radius: 6px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip { position: absolute; left: -9999px; top: 12px; z-index: 60; padding: 8px 14px; border-radius: 8px; background: var(--amber); color: var(--bg); font-weight: 600; text-decoration: none; }
+.skip:focus { left: 16px; }
+.js-only { display: none !important; }
+.js .js-only { display: inline-flex !important; }
+
+/* top bar */
+.topbar { position: sticky; top: 0; z-index: 30; height: var(--bar); display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 0 max(var(--gutter), calc((100% - var(--page)) / 2)); background: rgba(11, 16, 38, .86); border-bottom: 1px solid var(--line);
+  -webkit-backdrop-filter: saturate(140%) blur(12px); backdrop-filter: saturate(140%) blur(12px); }
+.brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font: 700 18px/1 var(--serif); letter-spacing: .01em; }
+.brand:hover { color: var(--ink); }
+.logo { width: 34px; height: 19px; flex: none; }
+.bar-actions { display: flex; align-items: center; gap: 8px; }
+
+/* buttons */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 22px; border-radius: 999px; border: 1px solid transparent;
+  font: 600 16px/1 var(--sans); text-decoration: none; cursor: pointer; transition: background-color .15s, border-color .15s, color .15s; }
+.btn svg { width: 18px; height: 18px; flex: none; }
+.btn-primary { background: var(--amber); color: #1B1406; }
+.btn-primary:hover { background: #F7B95C; color: #1B1406; }
+.btn-ghost { background: transparent; color: var(--ink); border-color: var(--quiet); }
+.btn-ghost:hover { border-color: var(--ink); color: var(--ink); }
+.btn-small { min-height: 38px; padding: 0 14px; font-size: 15px; gap: 8px; }
+.btn-small svg { width: 16px; height: 16px; }
+
+/* contents menu */
+.toc { position: relative; }
+.toc > summary { list-style: none; }
+.toc > summary::-webkit-details-marker { display: none; }
+.toc[open] > summary { border-color: var(--ink); }
+.toc-panel { position: absolute; right: 0; top: calc(100% + 10px); width: min(400px, calc(100vw - 32px)); max-height: calc(100vh - var(--bar) - 40px); overflow: auto;
+  padding: 14px 10px 10px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 24px 60px -12px rgba(0, 0, 0, .7); }
+.toc-part { margin: 6px 12px 6px; font: 700 12px/1.4 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--amber); }
+.toc-part:not(:first-child) { margin-top: 16px; }
+.toc ol { list-style: none; margin: 0; padding: 0; }
+.toc a { display: flex; gap: 12px; align-items: baseline; padding: 7px 12px; border-radius: 8px; color: var(--text); text-decoration: none; font-size: 15px; line-height: 1.35; }
+.toc a:hover, .toc a:focus-visible { background: var(--panel-hi); color: var(--ink); }
+.toc-num { flex: none; width: 22px; font-variant-numeric: tabular-nums; color: var(--muted); font-size: 13px; }
+
+/* hero */
+.hero { max-width: var(--page); margin: 0 auto; padding: clamp(40px, 8vw, 96px) var(--gutter) clamp(48px, 7vw, 88px);
+  display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, .8fr); grid-template-areas: "text art"; gap: clamp(24px, 5vw, 64px); align-items: center; }
+.hero-text { grid-area: text; }
+.hero-art { grid-area: art; width: 100%; max-width: 300px; height: auto; justify-self: center; }
+.kicker { margin: 0 0 18px; font: 700 13px/1.4 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--amber); }
+.hero h1 { margin: 0; font: 700 clamp(52px, 8.5vw, 104px)/.95 var(--serif); color: var(--ink); letter-spacing: -.01em; }
+.lede { margin: 22px 0 0; max-width: 32ch; font: 400 clamp(20px, 2.2vw, 24px)/1.45 var(--sans); color: var(--muted); }
+.byline { margin: 18px 0 0; font: 600 19px/1.4 var(--sans); color: var(--ink); }
+.intro { margin: 20px 0 0; max-width: 56ch; color: var(--text); }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.meta { margin: 18px 0 0; font-size: 15px; color: var(--muted); }
+.neck-glow { animation: breathe 4.5s ease-in-out infinite alternate; }
+@keyframes breathe { from { opacity: .5; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .neck-glow { animation: none; } }
+
+/* slides */
+.deck { max-width: var(--page); margin: 0 auto; padding: 0 var(--gutter); }
+.slide { margin: 0 0 clamp(64px, 9vw, 112px); }
+.slide-head { display: flex; align-items: baseline; gap: 14px; margin: 0 0 16px; }
+.slide-num { flex: none; font: 700 14px/1 var(--sans); letter-spacing: .12em; color: var(--amber); font-variant-numeric: tabular-nums; }
+.slide-head h2 { margin: 0; font: 700 clamp(23px, 2.7vw, 31px)/1.2 var(--serif); color: var(--ink); }
+.shot { position: relative; margin: 0; border-radius: clamp(8px, 1.4vw, 14px); overflow: hidden; background: var(--panel); cursor: zoom-in;
+  box-shadow: 0 0 0 1px var(--line), 0 28px 60px -24px rgba(0, 0, 0, .8); }
+.shot img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
+.shot-open { position: absolute; top: clamp(8px, 1.2vw, 14px); right: clamp(8px, 1.2vw, 14px); width: 44px; height: 44px; display: grid; place-items: center;
+  border-radius: 999px; border: 1px solid rgba(255, 255, 255, .2); background: rgba(7, 11, 28, .7); color: var(--ink); cursor: pointer; opacity: .8; transition: opacity .15s, background-color .15s; }
+.shot-open svg { width: 20px; height: 20px; }
+.shot:hover .shot-open, .shot-open:focus-visible { opacity: 1; background: rgba(7, 11, 28, .92); }
+.notes { max-width: var(--read); margin: 28px 0 0; }
+.notes p { margin: 0 0 1em; }
+.notes p:last-child { margin-bottom: 0; }
+
+/* footer */
+.foot { border-top: 1px solid var(--line); background: var(--bg-deep); }
+.foot-inner { max-width: var(--page); margin: 0 auto; padding: 56px var(--gutter) 64px; }
+.foot h2 { margin: 0 0 16px; font: 700 13px/1.4 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--amber); }
+.foot ul { margin: 0; padding: 0 0 0 1.1em; max-width: var(--read); color: var(--text); font-size: 16px; }
+.foot li { margin: 0 0 8px; }
+.foot li::marker { color: var(--quiet); }
+.fine { margin: 40px 0 0; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; font-size: 14px; color: var(--muted); }
+
+/* slideshow */
+.show { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0;
+  background: #070B1C; color: var(--ink); overflow: hidden; }
+.show[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+.show::backdrop { background: #070B1C; }
+.show-stage { position: relative; min-height: 0; display: flex; align-items: center; justify-content: center; padding: clamp(10px, 3vw, 36px);
+  touch-action: pan-y pinch-zoom; cursor: pointer; outline: none; }
+.show-stage img { width: auto; height: auto; max-width: 100%; max-height: 100%; border-radius: clamp(6px, 1vw, 10px); box-shadow: 0 30px 80px -20px rgba(0, 0, 0, .9);
+  -webkit-user-select: none; user-select: none; -webkit-user-drag: none; }
+.show-hint { display: none; position: absolute; left: 0; right: 0; bottom: 18px; margin: 0; padding: 0 24px; text-align: center; font-size: 14px; color: var(--muted); pointer-events: none; }
+@media (orientation: portrait) and (max-width: 600px) { .show-hint { display: block; } }
+@media (max-height: 500px) {
+  .show-stage { padding: 6px; }
+  .show-bar { padding-top: 2px; padding-bottom: calc(2px + env(safe-area-inset-bottom)); }
+  .show-bar .icon-btn { width: 40px; height: 40px; }
+}
+.show-bar { display: flex; align-items: center; gap: 6px; padding: 10px max(12px, env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  background: rgba(23, 30, 69, .92); border-top: 1px solid var(--line); }
+.show-info { flex: 1; min-width: 0; margin: 0 8px; display: flex; align-items: baseline; gap: 14px; font-size: 15px; line-height: 1.3; }
+.show-count { flex: none; font-variant-numeric: tabular-nums; color: var(--muted); }
+.show-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink); }
+.icon-btn { flex: none; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 999px; border: 0; background: transparent; color: var(--ink); cursor: pointer; }
+.icon-btn svg { width: 22px; height: 22px; }
+.icon-btn:hover:not(:disabled) { background: var(--panel-hi); }
+.icon-btn:disabled { opacity: .3; cursor: default; }
+
+@media (max-width: 760px) {
+  .hero { grid-template-columns: 1fr; grid-template-areas: "art" "text"; gap: 28px; }
+  .hero-art { max-width: 150px; justify-self: start; }
+  .toc-panel { position: fixed; left: 16px; right: 16px; width: auto; top: calc(var(--bar) + 8px); }
+  .show-title { display: none; }
+  .show-info { justify-content: center; }
+}
+@media (max-width: 480px) {
+  .brand-name { display: none; }
+  body { font-size: 17px; }
+  .btn { width: 100%; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#slides">Skip to the slides</a>
+
+<header class="topbar">
+  <a class="brand" href="#top"><svg class="logo" viewBox="0 0 44 24" aria-hidden="true"><circle cx="13" cy="12" r="9" fill="none" stroke="#F2A63B" stroke-width="2.6"/><circle cx="31" cy="12" r="9" fill="none" stroke="#3CC8C0" stroke-width="2.6"/></svg><span class="brand-name">Unlimited Energy</span></a>
+  <nav class="bar-actions" aria-label="Page">
+    <details class="toc">
+      <summary class="btn btn-ghost btn-small"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Contents</summary>
+      <div class="toc-panel">
+        <p class="toc-part">Opening</p><ol><li><a href="#top"><span class="toc-num">01</span><span>Unlimited Energy</span></a></li><li><a href="#slide-2"><span class="toc-num">02</span><span>Five big mysteries</span></a></li></ol><p class="toc-part">The five mysteries</p><ol><li><a href="#slide-3"><span class="toc-num">03</span><span>Existence balances out to zero</span></a></li><li><a href="#slide-4"><span class="toc-num">04</span><span>Infinite regress never reaches an answer</span></a></li><li><a href="#slide-5"><span class="toc-num">05</span><span>No time, no regress</span></a></li><li><a href="#slide-6"><span class="toc-num">06</span><span>Timelessness is motion in perfect balance</span></a></li><li><a href="#slide-7"><span class="toc-num">07</span><span>Both ways of explaining motion fail</span></a></li><li><a href="#slide-8"><span class="toc-num">08</span><span>The fastest possible speed is motionlessness</span></a></li><li><a href="#slide-9"><span class="toc-num">09</span><span>Einstein’s beam of light sparked the idea</span></a></li><li><a href="#slide-10"><span class="toc-num">10</span><span>Motion never needed a starter</span></a></li><li><a href="#slide-11"><span class="toc-num">11</span><span>The mind filters the universe out of silence</span></a></li><li><a href="#slide-12"><span class="toc-num">12</span><span>Donald Hoffman: the world we see is an interface</span></a></li><li><a href="#slide-13"><span class="toc-num">13</span><span>Balance is the reason for existence</span></a></li><li><a href="#slide-14"><span class="toc-num">14</span><span>Five mysteries, one answer: balance</span></a></li></ol><p class="toc-part">Unlimited energy</p><ol><li><a href="#slide-15"><span class="toc-num">15</span><span>Unlimited energy</span></a></li><li><a href="#slide-16"><span class="toc-num">16</span><span>Nature resets entropy at the torus neck</span></a></li><li><a href="#slide-17"><span class="toc-num">17</span><span>A slate with nothing on it needs no wiping</span></a></li><li><a href="#slide-18"><span class="toc-num">18</span><span>Fold the paper back and the crumpling is gone</span></a></li><li><a href="#slide-19"><span class="toc-num">19</span><span>No time, no entropy</span></a></li><li><a href="#slide-20"><span class="toc-num">20</span><span>This is not energy from nothing</span></a></li><li><a href="#slide-21"><span class="toc-num">21</span><span>Penrose’s reset is a date. Mine is a place</span></a></li><li><a href="#slide-22"><span class="toc-num">22</span><span>Tested with the most advanced AI models</span></a></li><li><a href="#slide-23"><span class="toc-num">23</span><span>The skeptic has to answer Penrose too</span></a></li><li><a href="#slide-24"><span class="toc-num">24</span><span>Where the idea stands today</span></a></li></ol>
+      </div>
+    </details>
+    <button type="button" class="btn btn-primary btn-small js-only" data-start="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>Slideshow</button>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="top" aria-labelledby="page-title">
+  <div class="hero-text">
+    <p class="kicker">A hobby philosopher’s proposal</p>
+    <h1 id="page-title">Unlimited Energy</h1>
+    <p class="lede">How perfect balance creates timelessness, and how timelessness resets entropy</p>
+    <p class="byline">By Thor Fabian Pettersen</p>
+    <p class="intro">This presentation walks from the biggest mysteries in philosophy to one practical consequence: unlimited energy. I am a hobby philosopher. I have not built a prototype; what I offer is the reasoning.</p>
+    <div class="hero-actions">
+      <button type="button" class="btn btn-primary js-only" data-start="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>Start the slideshow</button>
+      <a class="btn btn-ghost" href="#slide-2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14m0 0-6-6m6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Read it slide by slide</a>
+    </div>
+    <p class="meta">24 slides · about 15 minutes to read</p>
+  </div>
+  <svg class="hero-art" viewBox="0 0 300 480" role="img" aria-label="Two rings, teal above amber, meeting at a glowing point">
+  <defs>
+    <radialGradient id="neckGlow">
+      <stop offset="0" stop-color="#FFE7B0" stop-opacity=".95"/>
+      <stop offset=".3" stop-color="#FFE7B0" stop-opacity=".4"/>
+      <stop offset="1" stop-color="#FFE7B0" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="150" cy="132" r="122" fill="none" stroke="#3CC8C0" stroke-opacity=".28" stroke-width="1.5"/>
+  <circle cx="150" cy="348" r="122" fill="none" stroke="#F2A63B" stroke-opacity=".28" stroke-width="1.5"/>
+  <circle cx="150" cy="132" r="108" fill="none" stroke="#3CC8C0" stroke-width="7"/>
+  <circle cx="150" cy="348" r="108" fill="none" stroke="#F2A63B" stroke-width="7"/>
+  <circle class="neck-glow" cx="150" cy="240" r="52" fill="url(#neckGlow)"/>
+  <circle cx="150" cy="240" r="9" fill="#F4F2EA"/>
+</svg>
+</section>
+
+<section class="deck" id="slides" aria-label="The slides">
+  <article class="slide" id="slide-2" aria-labelledby="t-2">
+    <header class="slide-head">
+      <span class="slide-num" aria-hidden="true">02</span>
+      <h2 id="t-2"><span class="sr">Slide 2: </span>Five big mysteries</h2>
+    </header>
+    <figure class="shot">
+      <img src="slides/slide-02.webp" width="1920" height="1080" fetchpriority="high" decoding="async" alt="The five big mysteries listed, with infinite regress highlighted. A card reads: infinite regress is the biggest mystery in existence; solve it and you solve reality itself.">
+      <button type="button" class="shot-open js-only" data-start="1" aria-label="Show slide 2 full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </figure>
+    <div class="notes">
+      <p>There are five big mysteries. Why is there something rather than nothing? How do we solve infinite regress? What started motion? How did the universe arise? And what is the meaning of life?</p>
+      <p>Infinite regress is the reason I love philosophy so much. It is the biggest mystery in existence: solve it and you solve reality itself.</p>
+      <p>One idea runs through my answers to all five: balance. And that same idea leads to unlimited energy.</p>
+    </div>
+  </article>
+  <article class="slide" id="slide-3" aria-labelledby="t-3">
+    <header class="slide-head">
+      <span class="slide-num" aria-hidden="true">03</span>
+      <h2 id="t-3"><span class="sr">Slide 3: </span>Existence balances out to zero</h2>
+    </header>
+    <figure class="shot">
+      <img src="slides/slide-03.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="Matter, positive energy, plus gravity, negative energy, equals zero. Below, three steps conclude that negative zero means nothing, so nonexistence is impossible.">
+      <button type="button" class="shot-open js-only" data-start="2" aria-label="Show slide 3 full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </figure>
+    <div class="notes">
+      <p>Physicists have proposed that if you add up all the energy in the universe, you get zero: the positive energy of matter is cancelled by the negative energy of gravity. This is known as the zero-energy universe hypothesis.</p>
+      <p>So if you want nonexistence, you have to take existence and negate it. That is, you have to turn that zero into negative zero. And negative zero doesn’t mean anything. It is just nonsense.</p>
+      <p>So the answer is: existence is here because it balances out in that zero. Negative zero is impossible, and therefore nonexistence is impossible.</p>
+    </div>
+  </article>
+  <article class="slide" id="slide-4" aria-labelledby="t-4">
+    <header class="slide-head">
+      <span class="slide-num" aria-hidden="true">04</span>
+      <h2 id="t-4"><span class="sr">Slide 4: </span>Infinite regress never reaches an answer</h2>
+    </header>
+    <figure class="shot">
+      <img src="slides/slide-04.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="A chain of boxes fading downward: this exists, because of that, which exists because of that, and so on forever. Beside it, what infinite regress is and why it is a problem.">
+      <button type="button" class="shot-open js-only" data-start="3" aria-label="Show slide 4 full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </figure>
+    <div class="notes">
+      <p>Infinite regress is what you get when every explanation depends on an earlier one, which depends on an earlier one, without end. The old picture is a tower of turtles: the world rests on a turtle, which rests on another turtle, all the way down.</p>
+      <p>It is a problem because the chain has no first link. Every answer only moves the question one step back, so nothing is ever finally explained. An infinite tower never starts, because it has no origin point: it stretches backward forever without a resolution.</p>
+    </div>
+  </article>
+  <article class="slide" id="slide-5" aria-labelledby="t-5">
+    <header class="slide-head">
+      <span class="slide-num" aria-hidden="true">05</span>
+      <h2 id="t-5"><span class="sr">Slide 5: </span>No time, no regress</h2>
+    </header>
+    <figure class="shot">
+      <img src="slides/slide-05.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="With time, a chain of boxes steps back from now to before and before that. Without time there is no before, so the chain cannot form.">
+      <button type="button" class="shot-open js-only" data-start="4" aria-label="Show slide 5 full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </figure>
+    <div class="notes">
+      <p>My solution to infinite regress: no time, no regress. A regress is a chain of “befores”. Without time there is no “before”, so the chain cannot form.</p>
+      <p>But you can’t just insert timelessness as an answer. You have to take the stuff of spacetime and mold it in such a way that it creates timelessness, because how else can you get timelessness?</p>
+    </div>
+  </article>
+  <article class="slide" id="slide-6" aria-labelledby="t-6">
+    <header class="slide-head">
+      <span class="slide-num" aria-hidden="true">06</span>
+      <h2 id="t-6"><span class="sr">Slide 6: </span>Timelessness is motion in perfect balance</h2>
+    </header>
+    <figure class="shot">
+      <img src="slides/slide-06.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="Two rings, amber and teal, push against each other and meet at a glowing neck, labelled: all motion equals motionlessness equals timelessness.">
+      <button type="button" class="shot-open js-only" data-start="5" aria-label="Show slide 6 full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </figure>
+    <div class="notes">
+      <p>So you take one part of spacetime and turn it into a torus. Then you take another part of spacetime and turn it into a torus. Then you have the two tori cancelling, like two arm wrestlers in a stalemate: their arms move but go nowhere.</p>
+      <p>So all motion equals motionlessness, that is, timelessness. Timelessness is not the opposite of motion but motion in perfect balance. And because it is held up by motion, it is dynamic rather than static: the state is not frozen, it is alive and always moving.</p>
+    </div>
+  </article>
+  <article class="slide" id="slide-7" aria-labelledby="t-7">
+    <header class="slide-head">
+      <span class="slide-num" aria-hidden="true">07</span>
+      <h2 id="t-7"><span class="sr">Slide 7: </span>Both ways of explaining motion fail</h2>
+    </header>
+    <figure class="shot">
+      <img src="slides/slide-07.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="Two cards: tracing motion back forever leads to infinite regress, and starting motion leads back to infinite regress. Both options are absurd.">
+      <button type="button" class="shot-open js-only" data-start="6" aria-label="Show slide 7 full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </figure>
+    <div class="notes">
+      <p>If you have motion, you need to explain how it began. The way I see it, there are two possibilities.</p>
+      <p>Either you trace motion backwards in time forever, and you get an infinite tower of turtles, as it were. That is, you get infinite regress. Or you actually start motion.</p>
+      <p>But both options are absurd. An infinite tower never starts, because it has no origin point: it stretches forever backward without a resolution. And the second option runs into the problem that you need motion in order to start motion, because how else would you start it? So the second option only leads you back to infinite regress.</p>
+    </div>
+  </article>
+  <article class="slide" id="slide-8" aria-labelledby="t-8">
+    <header class="slide-head">
+      <span class="slide-num" aria-hidden="true">08</span>
+      <h2 id="t-8"><span class="sr">Slide 8: </span>The fastest possible speed is motionlessness</h2>
+    </header>
+    <figure class="shot">
+      <img src="slides/slide-08.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="A beam of light with a rider. Everything flies by in an instant and everything freezes turn out to be the same phenomenon: the fastest possible speed equals motionlessness.">
+      <button type="button" class="shot-open js-only" data-start="7" aria-label="Show slide 8 full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </figure>
+    <div class="notes">
+      <p>When I sat on a beam of light in my mind’s eye, I saw the beginning of time in the form of timelessness, or motionlessness, or even some sort of “nothingness”. In other words, I saw that everything flew me by in an instant, leaving “nothing” behind, or I saw that everything froze. Imagine Superman flying so fast that the things around him freeze and time stands still.</p>
+      <p>But I also saw that “flew me by in an instant” and “everything froze” are actually the same phenomenon. From the point of view of eternity there was no time, and without time you have no time in which to manifest things, and without things there is nothing that can freeze. So from the point of view of eternity there is only timelessness, or motionlessness.</p>
+      <p>I call it timelessness or motionlessness rather than nothingness, because it was the speed of light that brought me into this state, and the speed of light is something as opposed to nothing. The big takeaway is that the ultimate speed equals motionlessness.</p>
+    </div>
+  </article>
+  <article class="slide" id="slide-9" aria-labelledby="t-9">
+    <header class="slide-head">
+      <span class="slide-num" aria-hidden="true">09</span>
+      <h2 id="t-9"><span class="sr">Slide 9: </span>Einstein’s beam of light sparked the idea</h2>
+    </header>
+    <figure class="shot">
+      <img src="slides/slide-09.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="Column chart of minutes passing on a moving clock per hour at rest: 60 at rest, 52.0 at 50% of the speed of light, 26.2 at 90%, 8.5 at 99% and 0.8 at 99.99%.">
+      <button type="button" class="shot-open js-only" data-start="8" aria-label="Show slide 9 full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </figure>
+    <div class="notes">
+      <p>The idea of sitting on a beam of light is not mine alone. It goes back to Albert Einstein, and his theory sparked my idea.</p>
+      <p>At the age of sixteen, Einstein imagined chasing a beam of light at the speed of light. He saw that he would then observe a light wave frozen in place, and that seemed impossible to him. Looking back, in his Autobiographical Notes, he said that the germ of special relativity was already contained in that paradox. He published the theory nine years later, in 1905.</p>
+      <p>Special relativity says that a moving clock runs slow, and the closer it gets to the speed of light, the less time passes on it. The chart shows how much: during one hour at rest, a clock moving at 99 percent of the speed of light ticks off about eight and a half minutes.</p>
+      <p>My own step is to follow that to the end. At the fastest possible speed no time is left at all, and that is motionlessness.</p>
+    </div>
+  </article>
+  <article class="slide" id="slide-10" aria-labelledby="t-10">
+    <header class="slide-head">
+      <span class="slide-num" aria-hidden="true">10</span>
+      <h2 id="t-10"><span class="sr">Slide 10: </span>Motion never needed a starter</h2>
+    </header>
+    <figure class="shot">
+      <img src="slides/slide-10.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="Three linked cards: motionlessness needs no starter; motion is motionlessness; so motion needs no starter either. We use motionlessness to explain what started motion.">
+      <button type="button" class="shot-open js-only" data-start="9" aria-label="Show slide 10 full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </figure>
+    <div class="notes">
+      <p>Motionlessness escapes this problem altogether, because motionlessness is its own starting point. It doesn’t need infinite regress, because it never moved to form a regress in the first place. And it doesn’t need to be set going, because it is not going anywhere: it is motionless.</p>
+      <p>And if motion is the same as motionlessness at the fundamental level, then we can explain what started motion too. Motion doesn’t need to start for the same reason motionlessness doesn’t need to start, because motion is motionlessness. That is, motionlessness is perfectly balanced motion.</p>
+      <p>This is my solution to the unmoved mover problem: we use motionlessness to explain what started motion.</p>
+    </div>
+  </article>
+  <article class="slide" id="slide-11" aria-labelledby="t-11">
+    <header class="slide-head">
+      <span class="slide-num" aria-hidden="true">11</span>
+      <h2 id="t-11"><span class="sr">Slide 11: </span>The mind filters the universe out of silence</h2>
+    </header>
+    <figure class="shot">
+      <img src="slides/slide-11.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="Two opposite waves add up to a flat line of silence. The mind filters one wave out and a single wave remains: the music of the universe.">
+      <button type="button" class="shot-open js-only" data-start="10" aria-label="Show slide 11 full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </figure>
+    <div class="notes">
+      <p>Since timelessness was our solution to infinite regress, it must obtain forever and never deviate from being timeless. Otherwise infinite regress creeps back in.</p>
+      <p>That gives us another problem: how does timelessness generate time and the universe? My answer: it doesn’t.</p>
+      <p>Timelessness is like two identical pieces of music in opposition, so you get silence. Then the animal mind can take one of the pieces and filter it out, and now you hear music: the universe. So the mind acts like a filter. This is how you get time from timelessness.</p>
+      <p>And the animal can have evolved this ability in a timeless realm because timelessness is dynamic, not static. Things happen in timelessness; the state is not frozen, it is alive and always moving.</p>
+    </div>
+  </article>
+  <article class="slide" id="slide-12" aria-labelledby="t-12">
+    <header class="slide-head">
+      <span class="slide-num" aria-hidden="true">12</span>
+      <h2 id="t-12"><span class="sr">Slide 12: </span>Donald Hoffman: the world we see is an interface</h2>
+    </header>
+    <figure class="shot">
+      <img src="slides/slide-12.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="Donald Hoffman’s interface theory: a desktop of icons stands for what we see, with reality hidden behind the interface. Where we meet: the universe we experience is the mind’s working picture.">
+      <button type="button" class="shot-open js-only" data-start="11" aria-label="Show slide 12 full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </figure>
+    <div class="notes">
+      <p>I am not alone in saying that the mind stands between us and reality. Donald Hoffman, a cognitive scientist at the University of California, Irvine, calls his view the interface theory of perception.</p>
+      <p>Hoffman argues that evolution shaped our senses for survival, not for truth. What we perceive is like the desktop of a computer: space and time are the desktop, and objects are the icons. The icons are useful precisely because they hide what is really there.</p>
+      <p>So Hoffman also says that the animal mind does not show us reality as it is. One piece of my picture, the mind as a filter, has a serious scientist behind it.</p>
+    </div>
+  </article>
+  <article class="slide" id="slide-13" aria-labelledby="t-13">
+    <header class="slide-head">
+      <span class="slide-num" aria-hidden="true">13</span>
+      <h2 id="t-13"><span class="sr">Slide 13: </span>Balance is the reason for existence</h2>
+    </header>
+    <figure class="shot">
+      <img src="slides/slide-13.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="A path rising from balance, the reason for existence, through recreated again and again and expressed in ever new forms, up to infinite love.">
+      <button type="button" class="shot-open js-only" data-start="12" aria-label="Show slide 13 full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </figure>
+    <div class="notes">
+      <p>Now comes the very meaning of life, and we get a clear resolution.</p>
+      <p>Since infinite regress cannot obtain, timelessness has to obtain forever in order to close the regress. That means Nature is all about producing and maintaining timelessness. This is all she does, forever, and there is nothing else. At the fundamental level, this is all that is going on.</p>
+      <p>This in turn means that balance is the reason for existence, the purpose behind the universe. So existence is not a brute fact, and the universe is here for a reason.</p>
+      <p>How does this translate into what humans are doing? Timelessness is dynamic rather than static: it is held up by motion. So balance is not a frozen state but an ongoing activity. You can’t just achieve balance once and be done with it; you must continually recreate it. If you want to breathe, you must keep breathing. Taking one breath is not enough.</p>
+      <p>This means balance is continually being expressed in new forms. I traced the evolution of this balance and concluded that it ends in infinite love, so love is the final expression of the meaning of life. But that is beyond the scope of this presentation.</p>
+    </div>
+  </article>
+  <article class="slide" id="slide-14" aria-labelledby="t-14">
+    <header class="slide-head">
+      <span class="slide-num" aria-hidden="true">14</span>
+      <h2 id="t-14"><span class="sr">Slide 14: </span>Five mysteries, one answer: balance</h2>
+    </header>
+    <figure class="shot">
+      <img src="slides/slide-14.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="Summary: each of the five mysteries paired with its answer, all resting on balance.">
+      <button type="button" class="shot-open js-only" data-start="13" aria-label="Show slide 14 full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </figure>
+    <div class="notes">
+      <p>To sum up the five answers. Existence balances out to zero, so nonexistence is impossible. No time, no regress. Motion is balanced motionlessness, so it never had to start. The mind filters the universe out of timelessness. And the meaning of life is balance, continually recreated, ending in infinite love.</p>
+      <p>One idea answers all five: balance.</p>
+    </div>
+  </article>
+  <article class="slide" id="slide-15" aria-labelledby="t-15">
+    <header class="slide-head">
+      <span class="slide-num" aria-hidden="true">15</span>
+      <h2 id="t-15"><span class="sr">Slide 15: </span>Unlimited energy</h2>
+    </header>
+    <figure class="shot">
+      <img src="slides/slide-15.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="Section slide: Unlimited energy. Two rings with arrows flowing down through a glowing neck, circled by a dashed return path.">
+      <button type="button" class="shot-open js-only" data-start="14" aria-label="Show slide 15 full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </figure>
+    <div class="notes">
+      <p>Then comes the major reason behind this presentation: unlimited energy.</p>
+      <p>We now have the ingredients we need to understand that Nature, through her expression of balance, is immortal, because balance must obtain forever. This means real immortality must be achieved. And the way she does it is by resetting entropy.</p>
+    </div>
+  </article>
+  <article class="slide" id="slide-16" aria-labelledby="t-16">
+    <header class="slide-head">
+      <span class="slide-num" aria-hidden="true">16</span>
+      <h2 id="t-16"><span class="sr">Slide 16: </span>Nature resets entropy at the torus neck</h2>
+    </header>
+    <figure class="shot">
+      <img src="slides/slide-16.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="The dual torus as a fountain: one torus draws matter in, the neck resets entropy, and the other torus sends it back out in a continuous cycle.">
+      <button type="button" class="shot-open js-only" data-start="15" aria-label="Show slide 16 full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </figure>
+    <div class="notes">
+      <p>Through her dual torus structure, Nature uses one torus to suck in matter and send it to the core, the neck of the torus, where timelessness lies. Then timelessness resets entropy. Then she uses the other torus to send the reset matter and energy back out again, in a continuous cycle.</p>
+      <p>In my Dynamic Equilibrium Model of the Universe, DEMU, the inward side is the black-hole side and the outward side is the white-hole side. They are not two objects but one, seen from two sides.</p>
+      <p>So we can stand at the fountain and get as much energy as we want, really.</p>
+    </div>
+  </article>
+  <article class="slide" id="slide-17" aria-labelledby="t-17">
+    <header class="slide-head">
+      <span class="slide-num" aria-hidden="true">17</span>
+      <h2 id="t-17"><span class="sr">Slide 17: </span>A slate with nothing on it needs no wiping</h2>
+    </header>
+    <figure class="shot">
+      <img src="slides/slide-17.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="Scattered, worn dots enter the timeless neck and leave as an even grid of fresh dots. Entropy is reset while energy is conserved.">
+      <button type="button" class="shot-open js-only" data-start="16" aria-label="Show slide 17 full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </figure>
+    <div class="notes">
+      <p>How does timelessness reset entropy? This comes from my Dynamic Equilibrium Model of the Universe, DEMU.</p>
+      <p>At the exact center of the dual torus every motion is cancelled by its opposite, and so the center is timeless. Time is only sequence: one thing after another. Where nothing can happen in sequence there is no time, no before and after, no duration, no history.</p>
+      <p>Disorder needs time. It is a record of what has happened to a thing, of how its parts came to be jumbled. A place with no history can hold no such record. So matter that enters the center loses its disorder, and it loses it at no cost, because nothing has to be done. A slate with nothing on it does not need to be wiped. The center is not a scrubbing process that erases history; it is a place where history cannot be written in the first place.</p>
+      <p>The matter then emerges on the other side in the form of the beginning of time: spread out and fresh. The energy that entered as thin warmth leaves as usable energy, because energy is never created. Entropy is reset while energy is conserved. Old coins are melted and new coins struck from the same metal.</p>
+    </div>
+  </article>
+  <article class="slide" id="slide-18" aria-labelledby="t-18">
+    <header class="slide-head">
+      <span class="slide-num" aria-hidden="true">18</span>
+      <h2 id="t-18"><span class="sr">Slide 18: </span>Fold the paper back and the crumpling is gone</h2>
+    </header>
+    <figure class="shot">
+      <img src="slides/slide-18.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="Four panels of a folded paper: even shapes, crumpled shapes, all shapes folded into one, and even shapes again.">
+      <button type="button" class="shot-open js-only" data-start="17" aria-label="Show slide 18 full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </figure>
+    <div class="notes">
+      <p>Take a sheet of paper and fold it several times. Cut a shape into the folded stack. Unfold it, and one cut has become many identical shapes spread evenly across the page. That even pattern stands for low entropy: order, made from a single shape by the symmetry of the folding.</p>
+      <p>Now crumple the sheet. The shapes become uneven and distorted. That stands for high entropy: the order has degraded, as everything in the universe degrades over time.</p>
+      <p>Fold the paper back along its creases, and all the shapes stack into one shape again. That single stacked shape is timelessness: zero entropy, one form, no variation left. Unfold the paper and the many even shapes return. Low entropy again.</p>
+      <p>The folding and unfolding is the dual torus itself, and it folds and unfolds forever. The folded state is the formless center; the folding and unfolding is the form.</p>
+    </div>
+  </article>
+  <article class="slide" id="slide-19" aria-labelledby="t-19">
+    <header class="slide-head">
+      <span class="slide-num" aria-hidden="true">19</span>
+      <h2 id="t-19"><span class="sr">Slide 19: </span>No time, no entropy</h2>
+    </header>
+    <figure class="shot">
+      <img src="slides/slide-19.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="Four linked steps from eternal existence to no eternal buildup of entropy, beside a card: no time, no regress; no time, no entropy.">
+      <button type="button" class="shot-open js-only" data-start="18" aria-label="Show slide 19 full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </figure>
+    <div class="notes">
+      <p>Quite frankly, I know entropy resetting must be true, because that is the only way Nature solves infinite regress. No time, no regress. No time, no entropy.</p>
+      <p>If existence doesn’t arise from nonexistence, then existence was always here. If existence was always here, you can’t have an eternal buildup of entropy, because then you can ask where that eternal buildup comes from, and that is infinite regress under another name. If you say the buildup came from this place or this state, then you go to that place or state and ask where its buildup came from. And you can do this forever.</p>
+      <p>So the only solution is to have no eternal buildup of entropy. And if timelessness always obtains and never deviates from being timeless, you cannot have an eternal buildup of entropy, because you have no time in which to build it up: time is always cancelled there, at the core of everything.</p>
+    </div>
+  </article>
+  <article class="slide" id="slide-20" aria-labelledby="t-20">
+    <header class="slide-head">
+      <span class="slide-num" aria-hidden="true">20</span>
+      <h2 id="t-20"><span class="sr">Slide 20: </span>This is not energy from nothing</h2>
+    </header>
+    <figure class="shot">
+      <img src="slides/slide-20.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="What it is not: an overunity device or a perpetual motion machine. What it is closer to: Roger Penrose’s conformal cyclic cosmology, where entropy can be reset.">
+      <button type="button" class="shot-open js-only" data-start="19" aria-label="Show slide 20 full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </figure>
+    <div class="notes">
+      <p>This is not a perpetual motion machine or an overunity device. No energy is created from nothing, and no machine runs on its own. The claim is that Nature herself resets the usability of matter, and that the only task left to us is to find where the fresh matter comes out and put a bucket under it. A dam on that outflow would never run dry, not because it produces more than it takes, which no dam does, but because the upstream never stops. Old coins are melted and new coins struck from the same metal; nothing is minted from nothing.</p>
+      <p>My idea is more like Roger Penrose’s idea. In his conformal cyclic cosmology, entropy can be reset too: the remote future of one cosmic aeon becomes the Big Bang of the next, and entropy starts low again.</p>
+    </div>
+  </article>
+  <article class="slide" id="slide-21" aria-labelledby="t-21">
+    <header class="slide-head">
+      <span class="slide-num" aria-hidden="true">21</span>
+      <h2 id="t-21"><span class="sr">Slide 21: </span>Penrose’s reset is a date. Mine is a place</h2>
+    </header>
+    <figure class="shot">
+      <img src="slides/slide-21.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="Side by side: Penrose’s reset is a point in time about a googol years away; the dual torus reset is a point in space, the torus neck, all the time.">
+      <button type="button" class="shot-open js-only" data-start="20" aria-label="Show slide 21 full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </figure>
+    <div class="notes">
+      <p>Penrose says entropy can be reset too. But for him the reset happens around a googol years from now, which makes it useless for technological applications.</p>
+      <p>My reset happens all the time, because my reset point is not a point in the future but a geometrical point in space: the torus neck.</p>
+      <p>So the two ideas are closely related, but his reset is a point in time and my reset is a point in space. His reset cannot be used. Mine can transform the world.</p>
+    </div>
+  </article>
+  <article class="slide" id="slide-22" aria-labelledby="t-22">
+    <header class="slide-head">
+      <span class="slide-num" aria-hidden="true">22</span>
+      <h2 id="t-22"><span class="sr">Slide 22: </span>Tested with the most advanced AI models</h2>
+    </header>
+    <figure class="shot">
+      <img src="slides/slide-22.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="Three AI models: ChatGPT Astra, Claude Opus 5.5 and Claude Fable 5.2. In the author’s conversations they agreed the idea is possible; possible is not yet proven.">
+      <button type="button" class="shot-open js-only" data-start="21" aria-label="Show slide 22 full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </figure>
+    <div class="notes">
+      <p>I have tested my idea with the most advanced AI models: ChatGPT Astra, Claude Opus 5.5 and Claude Fable 5.2. In those conversations, they agreed that it is possible.</p>
+      <p>Possible is not the same as proven. But the logic holds, and I don’t need AI to see that.</p>
+    </div>
+  </article>
+  <article class="slide" id="slide-23" aria-labelledby="t-23">
+    <header class="slide-head">
+      <span class="slide-num" aria-hidden="true">23</span>
+      <h2 id="t-23"><span class="sr">Slide 23: </span>The skeptic has to answer Penrose too</h2>
+    </header>
+    <figure class="shot">
+      <img src="slides/slide-23.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="The skeptic’s objection, the author’s reply about the second law and Penrose, and three voices for a reset: the author’s reasoning, Roger Penrose and the AI models tested.">
+      <button type="button" class="shot-open js-only" data-start="22" aria-label="Show slide 23 full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </figure>
+    <div class="notes">
+      <p>The second law of thermodynamics holds everywhere inside time, and the reset does not break it, because the law governs sequences and the neck has none. My model does not deny the second law; it bounds it.</p>
+      <p>And the skeptic who says this doesn’t work also has to say why Penrose’s idea doesn’t work, because he too argues that entropy can be reset.</p>
+      <p>So the logic holds, and I don’t need AI to see that. I say it holds. Penrose, who received the Nobel Prize in Physics, argues that entropy can be reset. The most advanced AI models I tested say it is possible.</p>
+      <p>So the skeptic doesn’t have a strong standing, if you ask me.</p>
+    </div>
+  </article>
+  <article class="slide" id="slide-24" aria-labelledby="t-24">
+    <header class="slide-head">
+      <span class="slide-num" aria-hidden="true">24</span>
+      <h2 id="t-24"><span class="sr">Slide 24: </span>Where the idea stands today</h2>
+    </header>
+    <figure class="shot">
+      <img src="slides/slide-24.webp" width="1920" height="1080" loading="lazy" decoding="async" alt="Three tests: consistent, yes; valid, yes; proven, not yet. A chain runs from balance to timelessness to entropy reset to unlimited energy.">
+      <button type="button" class="shot-open js-only" data-start="23" aria-label="Show slide 24 full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </figure>
+    <div class="notes">
+      <p>My DEMU paper tests the idea three ways: is it consistent, is it valid, and is it proven? The answers are yes, yes, and not yet.</p>
+      <p>Now, I have not built a working prototype that proves unlimited energy is real, because I’m just a philosopher. Or, since I don’t have a PhD, a hobby philosopher, if you want to be technical. A skeptic who calls the idea unproven is answered by a measurement, not by an argument.</p>
+      <p>What I have is the logic: balance must hold forever, so entropy must reset. Penrose’s reset is a point in time, far in the future. Mine is a point in space. So we can stand at the fountain.</p>
+    </div>
+  </article>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="foot-inner">
+    <h2>Further reading</h2>
+    <ul>
+        <li>Roger Penrose, <a href="https://en.wikipedia.org/wiki/Cycles_of_Time">Cycles of Time</a> (2010), the book behind conformal cyclic cosmology</li>
+        <li>Donald D. Hoffman, <a href="https://www.psychologicalscience.org/journals/current-directions/0963721416639702/">The Interface Theory of Perception</a>, his account of perception as a user interface</li>
+        <li>John D. Norton, <a href="https://sites.pitt.edu/~jdnorton/Goodies/Chasing_the_light/">Chasing a Beam of Light</a>, on Einstein’s thought experiment</li>
+        <li><a href="https://en.wikipedia.org/wiki/Zero-energy_universe">Zero-energy universe</a>, the hypothesis behind the first mystery</li>
+    </ul>
+    <p class="fine"><span>Unlimited Energy · by Thor Fabian Pettersen, hobby philosopher</span><a href="#top">Back to the top</a></p>
+  </div>
+</footer>
+
+<dialog class="show" id="show" aria-label="Slideshow">
+  <div class="show-stage" id="show-stage" tabindex="-1">
+    <img id="show-img" src="slides/slide-01.webp" width="1920" height="1080" alt="">
+    <p class="show-hint">Turn your phone sideways for bigger slides. Swipe to move on.</p>
+  </div>
+  <div class="show-bar">
+    <button type="button" class="icon-btn" id="show-prev" aria-label="Previous slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button type="button" class="icon-btn" id="show-next" aria-label="Next slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <p class="show-info" aria-live="polite"><span class="show-count" id="show-count">1 / 24</span><span class="show-title" id="show-title"></span></p>
+    <button type="button" class="icon-btn" id="show-full" aria-label="Full screen" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button type="button" class="icon-btn" id="show-close" aria-label="Close the slideshow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+  </div>
+</dialog>
+
+<script>
+(function () {
+  var slides = [{"src": "slides/slide-01.webp", "title": "Unlimited Energy", "alt": "Title slide: Unlimited Energy, a hobby philosopher’s proposal by Thor Fabian Pettersen. Two rings, teal above amber, meet at a glowing point."}, {"src": "slides/slide-02.webp", "title": "Five big mysteries", "alt": "The five big mysteries listed, with infinite regress highlighted. A card reads: infinite regress is the biggest mystery in existence; solve it and you solve reality itself."}, {"src": "slides/slide-03.webp", "title": "Existence balances out to zero", "alt": "Matter, positive energy, plus gravity, negative energy, equals zero. Below, three steps conclude that negative zero means nothing, so nonexistence is impossible."}, {"src": "slides/slide-04.webp", "title": "Infinite regress never reaches an answer", "alt": "A chain of boxes fading downward: this exists, because of that, which exists because of that, and so on forever. Beside it, what infinite regress is and why it is a problem."}, {"src": "slides/slide-05.webp", "title": "No time, no regress", "alt": "With time, a chain of boxes steps back from now to before and before that. Without time there is no before, so the chain cannot form."}, {"src": "slides/slide-06.webp", "title": "Timelessness is motion in perfect balance", "alt": "Two rings, amber and teal, push against each other and meet at a glowing neck, labelled: all motion equals motionlessness equals timelessness."}, {"src": "slides/slide-07.webp", "title": "Both ways of explaining motion fail", "alt": "Two cards: tracing motion back forever leads to infinite regress, and starting motion leads back to infinite regress. Both options are absurd."}, {"src": "slides/slide-08.webp", "title": "The fastest possible speed is motionlessness", "alt": "A beam of light with a rider. Everything flies by in an instant and everything freezes turn out to be the same phenomenon: the fastest possible speed equals motionlessness."}, {"src": "slides/slide-09.webp", "title": "Einstein’s beam of light sparked the idea", "alt": "Column chart of minutes passing on a moving clock per hour at rest: 60 at rest, 52.0 at 50% of the speed of light, 26.2 at 90%, 8.5 at 99% and 0.8 at 99.99%."}, {"src": "slides/slide-10.webp", "title": "Motion never needed a starter", "alt": "Three linked cards: motionlessness needs no starter; motion is motionlessness; so motion needs no starter either. We use motionlessness to explain what started motion."}, {"src": "slides/slide-11.webp", "title": "The mind filters the universe out of silence", "alt": "Two opposite waves add up to a flat line of silence. The mind filters one wave out and a single wave remains: the music of the universe."}, {"src": "slides/slide-12.webp", "title": "Donald Hoffman: the world we see is an interface", "alt": "Donald Hoffman’s interface theory: a desktop of icons stands for what we see, with reality hidden behind the interface. Where we meet: the universe we experience is the mind’s working picture."}, {"src": "slides/slide-13.webp", "title": "Balance is the reason for existence", "alt": "A path rising from balance, the reason for existence, through recreated again and again and expressed in ever new forms, up to infinite love."}, {"src": "slides/slide-14.webp", "title": "Five mysteries, one answer: balance", "alt": "Summary: each of the five mysteries paired with its answer, all resting on balance."}, {"src": "slides/slide-15.webp", "title": "Unlimited energy", "alt": "Section slide: Unlimited energy. Two rings with arrows flowing down through a glowing neck, circled by a dashed return path."}, {"src": "slides/slide-16.webp", "title": "Nature resets entropy at the torus neck", "alt": "The dual torus as a fountain: one torus draws matter in, the neck resets entropy, and the other torus sends it back out in a continuous cycle."}, {"src": "slides/slide-17.webp", "title": "A slate with nothing on it needs no wiping", "alt": "Scattered, worn dots enter the timeless neck and leave as an even grid of fresh dots. Entropy is reset while energy is conserved."}, {"src": "slides/slide-18.webp", "title": "Fold the paper back and the crumpling is gone", "alt": "Four panels of a folded paper: even shapes, crumpled shapes, all shapes folded into one, and even shapes again."}, {"src": "slides/slide-19.webp", "title": "No time, no entropy", "alt": "Four linked steps from eternal existence to no eternal buildup of entropy, beside a card: no time, no regress; no time, no entropy."}, {"src": "slides/slide-20.webp", "title": "This is not energy from nothing", "alt": "What it is not: an overunity device or a perpetual motion machine. What it is closer to: Roger Penrose’s conformal cyclic cosmology, where entropy can be reset."}, {"src": "slides/slide-21.webp", "title": "Penrose’s reset is a date. Mine is a place", "alt": "Side by side: Penrose’s reset is a point in time about a googol years away; the dual torus reset is a point in space, the torus neck, all the time."}, {"src": "slides/slide-22.webp", "title": "Tested with the most advanced AI models", "alt": "Three AI models: ChatGPT Astra, Claude Opus 5.5 and Claude Fable 5.2. In the author’s conversations they agreed the idea is possible; possible is not yet proven."}, {"src": "slides/slide-23.webp", "title": "The skeptic has to answer Penrose too", "alt": "The skeptic’s objection, the author’s reply about the second law and Penrose, and three voices for a reset: the author’s reasoning, Roger Penrose and the AI models tested."}, {"src": "slides/slide-24.webp", "title": "Where the idea stands today", "alt": "Three tests: consistent, yes; valid, yes; proven, not yet. A chain runs from balance to timelessness to entropy reset to unlimited energy."}];
+  var dlg = document.getElementById('show');
+  var stage = document.getElementById('show-stage');
+  var img = document.getElementById('show-img');
+  var count = document.getElementById('show-count');
+  var title = document.getElementById('show-title');
+  var prevBtn = document.getElementById('show-prev');
+  var nextBtn = document.getElementById('show-next');
+  var fullBtn = document.getElementById('show-full');
+  var closeBtn = document.getElementById('show-close');
+  var current = 0, openedAt = 0;
+
+  function preload(i) { if (i >= 0 && i < slides.length) { var p = new Image(); p.src = slides[i].src; } }
+
+  function go(i) {
+    current = Math.max(0, Math.min(slides.length - 1, i));
+    var s = slides[current];
+    img.src = s.src;
+    img.alt = s.alt;
+    count.textContent = (current + 1) + ' / ' + slides.length;
+    title.textContent = s.title;
+    prevBtn.disabled = current === 0;
+    nextBtn.disabled = current === slides.length - 1;
+    if (document.activeElement && document.activeElement.disabled) stage.focus({ preventScroll: true });
+    preload(current + 1);
+    preload(current - 1);
+  }
+
+  function open(i) {
+    openedAt = i;
+    go(i);
+    document.documentElement.classList.add('showing');
+    if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
+    stage.focus({ preventScroll: true });
+  }
+
+  function close() {
+    if (typeof dlg.close === 'function') dlg.close(); else { dlg.removeAttribute('open'); onClose(); }
+  }
+
+  function onClose() {
+    document.documentElement.classList.remove('showing');
+    if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(function () {});
+    var target = current === 0 ? document.getElementById('top') : document.getElementById('slide-' + (current + 1));
+    if (current !== openedAt && target) {
+      var root = document.documentElement, was = root.style.scrollBehavior;
+      root.style.scrollBehavior = 'auto';
+      target.scrollIntoView({ block: 'start' });
+      root.style.scrollBehavior = was;
+    }
+    var back = current === 0 ? document.querySelector('.hero [data-start]') : target && target.querySelector('[data-start]');
+    if (back) back.focus({ preventScroll: true });
+  }
+
+  function toggleFull() {
+    if (!document.fullscreenEnabled) return;
+    if (document.fullscreenElement) document.exitFullscreen().catch(function () {});
+    else dlg.requestFullscreen().catch(function () {});
+  }
+
+  dlg.addEventListener('close', onClose);
+  prevBtn.addEventListener('click', function () { go(current - 1); });
+  nextBtn.addEventListener('click', function () { go(current + 1); });
+  closeBtn.addEventListener('click', close);
+  if (document.fullscreenEnabled) {
+    fullBtn.hidden = false;
+    fullBtn.addEventListener('click', toggleFull);
+    document.addEventListener('fullscreenchange', function () {
+      var on = !!document.fullscreenElement;
+      fullBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      fullBtn.setAttribute('aria-label', on ? 'Leave full screen' : 'Full screen');
+    });
+  }
+
+  dlg.addEventListener('keydown', function (e) {
+    var onButton = e.target.closest && e.target.closest('button');
+    switch (e.key) {
+      case 'ArrowRight': case 'PageDown': go(current + 1); e.preventDefault(); break;
+      case 'ArrowLeft': case 'PageUp': go(current - 1); e.preventDefault(); break;
+      case 'Home': go(0); e.preventDefault(); break;
+      case 'End': go(slides.length - 1); e.preventDefault(); break;
+      case ' ': if (!onButton) { go(current + (e.shiftKey ? -1 : 1)); e.preventDefault(); } break;
+      case 'f': case 'F': if (!e.ctrlKey && !e.metaKey && !e.altKey) toggleFull(); break;
+    }
+  });
+
+  // swipe, or click the left or right part of the slide
+  var pointers = 0, sx = null, sy = null;
+  stage.addEventListener('pointerdown', function (e) { pointers++; if (pointers > 1) { sx = null; return; } sx = e.clientX; sy = e.clientY; });
+  stage.addEventListener('pointerup', function (e) {
+    pointers = Math.max(0, pointers - 1);
+    if (sx === null) return;
+    var dx = e.clientX - sx, dy = e.clientY - sy;
+    sx = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) { go(current + (dx < 0 ? 1 : -1)); return; }
+    if (Math.abs(dx) < 8 && Math.abs(dy) < 8) {
+      var r = stage.getBoundingClientRect();
+      go(current + ((e.clientX - r.left) < r.width * 0.35 ? -1 : 1));
+    }
+  });
+  stage.addEventListener('pointercancel', function () { pointers = Math.max(0, pointers - 1); sx = null; });
+
+  document.querySelectorAll('[data-start]').forEach(function (el) {
+    el.addEventListener('click', function (e) { e.preventDefault(); open(+el.getAttribute('data-start')); });
+  });
+  document.querySelectorAll('.shot').forEach(function (fig) {
+    fig.addEventListener('click', function (e) {
+      if (e.target.closest('button')) return;
+      open(+fig.querySelector('[data-start]').getAttribute('data-start'));
+    });
+  });
+
+  // contents menu
+  var toc = document.querySelector('.toc');
+  if (toc) {
+    toc.addEventListener('click', function (e) { if (e.target.closest('a')) toc.open = false; });
+    document.addEventListener('click', function (e) { if (toc.open && !toc.contains(e.target)) toc.open = false; });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && toc.open) { toc.open = false; toc.querySelector('summary').focus(); }
+    });
+  }
+})();
+</script>
+</body>
+</html>
